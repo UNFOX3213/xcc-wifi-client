@@ -115,4 +115,4 @@ GitHub Actions 工作流 [`.github/workflows/build.yml`](.github/workflows/build
 - 账号不会内置在程序中，首次使用请自行输入；本地配置文件 `%APPDATA%\XCCWifiClient\config.json` 中的账号为明文，请勿分享该文件。
 - 高优先级自启服务名为 `XccWifiClientSvc`，服务日志位于 `%ProgramData%\XCCWifiClient\service.log`；也可以在管理员命令行中运行 `XccWifiClient.exe --install-service` / `--uninstall-service` 手动管理。
 - 启用高优先级自启服务时，会在用户配置文件中额外写入一份机器级 DPAPI 加密的服务密码密文（`service_password_protected`），供 SYSTEM 服务在锁屏/登录前自动认证；卸载服务时会清除该字段。
-- 界面风格灵感来自 [PCL](https://github.com/Meloong-Git/PCL) 与 [PCL-Living-Fork](https://github.com/DDZmumo/PCL-Living-Fork)；本项目的认证、网络与界面代码均为独立实现。
+- 界面风格灵感来自[PCL-Living-Fork](https://github.com/DDZmumo/PCL-Living-Fork)；本项目的认证、网络与界面代码均为独立实现。
