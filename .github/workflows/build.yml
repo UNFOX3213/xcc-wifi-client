@@ -1,0 +1,33 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with .NET Framework csc
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\csharp\build-csharp.ps1
+
+      - name: Prepare dist
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item -Path .\XccWifiClient.exe -Destination .\dist\XccWifiClient.exe -Force
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XccWifiClient
+          path: dist/XccWifiClient.exe
