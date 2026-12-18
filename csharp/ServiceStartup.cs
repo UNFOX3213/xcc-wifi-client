@@ -203,6 +203,7 @@ namespace XccWifi
                 Thread.Sleep(600);
                 RunSc("delete " + ServiceName);
                 for (int i = 0; i < 25 && IsInstalled(); i++) Thread.Sleep(200);
+                TryDeleteOldExecutable();
 
                 string createArgs = "create " + ServiceName + " binPath= " +
                     "\"\\\"" + exe + "\\\" --service\"" +
@@ -285,6 +286,30 @@ namespace XccWifi
                 cfg.ServicePasswordProtected = "";
                 cfg.HighPriorityStartup = false;
                 ConfigStore.Save(cfg);
+            }
+            catch
+            {
+            }
+        }
+
+        private static void TryDeleteOldExecutable()
+        {
+            try
+            {
+                string old = Assembly.GetExecutingAssembly().Location + ".old";
+                if (!File.Exists(old)) return;
+                for (int i = 0; i < 20; i++)
+                {
+                    try
+                    {
+                        File.Delete(old);
+                        return;
+                    }
+                    catch
+                    {
+                        Thread.Sleep(300);
+                    }
+                }
             }
             catch
             {
