@@ -1,0 +1,14 @@
+# Local build output (prebuilt binary lives in dist/)
+/XccWifiClient.exe
+*.tmp
+*.log
+
+# IDE / Visual Studio
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# OS
+Thumbs.db
+Desktop.ini

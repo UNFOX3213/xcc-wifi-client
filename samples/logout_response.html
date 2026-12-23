@@ -1,0 +1,174 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="pragma" content="no-cache" />
+<!--<meta http-equiv="X-UA-Compatible" content="IE=9; IE=8; IE=7; IE=EDGE"/>-->
+<meta name="renderer" content="webkit" />
+<link rel="stylesheet" type="text/css" href="/css/base/bootstrap.min.css"/>
+<link rel="stylesheet" type="text/css" href="/css/base/messenger.css" />
+<link rel="stylesheet" type="text/css" href="/css/base/messenger-theme-future.css" />
+<link rel="stylesheet" type="text/css" href="/css/page/titatoggle-dist.css">
+<link rel="stylesheet" type="text/css" href="/css/base/optiscroll.css" />
+<script type="text/javascript" src="/js/base/jquery.min.js"></script>
+<script type="text/javascript" src="/js/base/initPage.js"></script>
+<script type="text/javascript" src="/js/base/bootstrap.min.js"></script>
+<script src="/js/jquery.optiscroll.min.js"></script>
+<script type="text/javascript" src="/js/base/messenger.min.js"></script>
+
+
+
+<script type="text/javascript" src="/js/lang_zh.js"></script>
+
+
+<link rel="stylesheet" type="text/css" href="/css/base/messenger.css" />
+<script type="text/javascript" src="/js/base/messenger.min.js"></script>
+<script type="text/javascript" src="/js/application.js"></script>
+<script type="text/javascript" src="/js/system.js"></script>
+<script type="text/javascript" src="/js/other.js" charset="GB2312"></script>
+
+
+
+
+
+
+
+
+<meta name="renderer" content="webkit"> 
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+<title>WIFI认证</title>
+<link rel="stylesheet" type="text/css" href="/portal/css/act/normalize.css" />
+<link rel="stylesheet" type="text/css" href="/portal/css/act/default.css">
+<link rel="stylesheet" type="text/css" href="/portal/css/act/ship.css">
+
+</head>
+<body>
+
+
+
+<div class="boat">
+	<div class="wrap">
+		<div class="main">
+			<div class="boat-top-layer">
+				<div class="top">
+					<div class="pole"></div>
+					<div class="help"><span></span></div>
+				</div>
+				<div class="bottom"></div>
+			</div>
+			<div class="boat-mid-layer">
+				<div class="top"></div>
+				<div class="bottom"></div>
+			</div>
+			<div class="boat-bot-layer">
+				<div class="top"></div>
+				<div class="bottom"></div>
+			</div>
+		</div>
+	</div>
+	<div class="water">
+		<div class="drops clearfix drops-1">
+			<span class="drop drop-a"></span>
+			<span class="drop drop-b"></span>
+			<span class="drop drop-c"></span>
+			<span class="drop drop-d"></span>
+			<span class="drop drop-e"></span>
+			<span class="drop drop-f"></span>
+			<span class="drop drop-g"></span>
+			<span class="drop drop-h"></span>
+		</div>
+		<div class="drops clearfix drops-2">
+			<span class="drop drop-a"></span>
+			<span class="drop drop-b"></span>
+			<span class="drop drop-c"></span>
+			<span class="drop drop-d"></span>
+			<span class="drop drop-e"></span>
+			<span class="drop drop-f"></span>
+			<span class="drop drop-g"></span>
+			<span class="drop drop-h"></span>
+		</div>
+	</div>
+</div>
+
+<div style="text-align:center;margin:50px 0; font:normal 14px/24px 'MicroSoft YaHei';color:#fff">
+	<form id="command" action="/webdisconn.do?wlanuserip=172.23.22.141&amp;wlanacname=ME60&amp;wlanacip=10.10.3.253" method="post">
+
+		<script type="text/javascript">
+		
+			$(function(){
+				var s = '<span id="command.errors">非法下线请求被拒绝</span>';
+				if (s != '') {
+					var g = "<span.*?>(.*?)</span>";
+					var tem = s.match(g)[1];
+					$.tooltip(tem,2000,false);
+					//alert(tem);
+				}
+				var url = '';
+				if (url != '') {
+					window.parent.parent.parent.frames.location.href=url;
+				}
+				autoClose();
+			});
+			
+			function autoClose(){
+				var numTime = 6;
+				var  tip = $("#tip");
+				var interval = setInterval(function() {	
+					--numTime;
+					showTip(numTime, tip); // 显示倒计时
+					if (numTime == 0) {
+						clearTimeout(interval);
+						closeW();
+					}	
+				}, 1000);
+			}
+			
+			function  showTip(num, tip_obj){
+				$(tip_obj).html(num+'秒后将自动关闭页面!');
+			}
+			function closeW(){
+				// var userAgent = navigator.userAgent;
+				// if (userAgent.indexOf("Firefox") != -1 || userAgent.indexOf("Presto") != -1) {
+				// 	window.location.replace("about:blank");
+				// } else {
+				// 	window.opener = null;
+				// 	window.open("", "_self");
+				// 	window.close();
+				// }
+				location.href = 'http://1.1.1.1'
+			}
+		</script>
+
+		<div class="error">
+
+			
+
+			<span id="command.errors">非法下线请求被拒绝</span>
+
+		</div>	
+
+	</form>
+
+	<p id="tip"></p>
+
+</div>
+	<script type="text/javascript" src="/js/jquery.hDialog.js"></script>
+</body>
+</html>
